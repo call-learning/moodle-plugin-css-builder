@@ -1,0 +1,23 @@
+{
+  "name": "@call-learning/moodle-plugin-css-builder",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Reusable Moodle plugin CSS/SCSS build scaffolding",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/call-learning/moodle-plugin-css-builder.git"
+  },
+  "homepage": "https://github.com/call-learning/moodle-plugin-css-builder#readme",
+  "bin": {
+    "moodle-plugin-css-builder": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.11.0 <23"
+  }
+}
