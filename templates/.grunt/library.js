@@ -85,7 +85,20 @@ const buildSass = (grunt) => {
 
     grunt.config.merge({
         sass: sassConfig,
-        stylelint: stylelintConfig,
+        stylelint: Object.assign({}, stylelintConfig, {
+            css: {
+                options: {
+                    // The core css target (see .grunt/tasks/stylelint.js in the Moodle
+                    // root) lints the generated styles.css. That file is compiled by
+                    // dart-sass, which always emits 2-space indentation, so it must be
+                    // excluded from linting: the scss sources are linted with the full
+                    // ruleset by the plugin target above.
+                    ignorePattern: [
+                        `${modulePath}/styles.css`,
+                    ],
+                },
+            },
+        }),
     });
 
     const formatSelectors = filePath => {
